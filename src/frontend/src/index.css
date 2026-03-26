@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Page bg: #F3F5F7 → oklch(0.961 0.007 224) */
+    --background: 0.961 0.007 224;
+    /* Card bg: #FFFFFF */
+    --foreground: 0.145 0.012 256;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0.012 256;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0.012 256;
+
+    /* Primary blue: #1E6FB8 → oklch(0.49 0.13 234) */
+    --primary: 0.49 0.13 234;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.94 0.012 224;
+    --secondary-foreground: 0.35 0.01 256;
+    --muted: 0.94 0.008 224;
+    --muted-foreground: 0.52 0.018 256;
+    --accent: 0.91 0.02 225;
+    --accent-foreground: 0.49 0.13 234;
+    --destructive: 0.53 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+
+    /* Border: #E3E7EB → oklch(0.92 0.01 225) */
+    --border: 0.92 0.01 225;
+    --input: 0.92 0.01 225;
+    --ring: 0.49 0.13 234;
+
+    /* Crowd colors */
+    --crowd-low: 0.59 0.17 145;
+    --crowd-medium: 0.63 0.17 60;
+    --crowd-high: 0.53 0.22 25;
+
+    /* Charts */
+    --chart-1: 0.49 0.13 234;
+    --chart-2: 0.59 0.17 145;
+    --chart-3: 0.63 0.17 60;
+    --chart-4: 0.53 0.22 25;
+    --chart-5: 0.55 0.12 290;
+
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.145 0.012 256;
+    --sidebar-primary: 0.49 0.13 234;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.94 0.012 224;
+    --sidebar-accent-foreground: 0.49 0.13 234;
+    --sidebar-border: 0.92 0.01 225;
+    --sidebar-ring: 0.49 0.13 234;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  .crowd-low {
+    background-color: oklch(0.92 0.06 145);
+    color: oklch(0.38 0.15 145);
+  }
+  .crowd-medium {
+    background-color: oklch(0.94 0.07 60);
+    color: oklch(0.42 0.15 55);
+  }
+  .crowd-high {
+    background-color: oklch(0.93 0.07 25);
+    color: oklch(0.42 0.2 25);
+  }
+
+  .bus-pulse {
+    animation: busPulse 2s ease-in-out infinite;
+  }
+  @keyframes busPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+}
